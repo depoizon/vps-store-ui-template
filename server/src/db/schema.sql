@@ -1,0 +1,74 @@
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  telegram_id TEXT,
+  role TEXT NOT NULL DEFAULT 'user',
+  password_hash TEXT,
+  is_verified INTEGER NOT NULL DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE otps (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  otp_code TEXT NOT NULL,
+  expires_at DATETIME NOT NULL,
+  is_used INTEGER DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  processor_type TEXT NOT NULL,
+  description TEXT NOT NULL,
+  cpu TEXT NOT NULL,
+  ram TEXT NOT NULL,
+  storage TEXT NOT NULL,
+  bandwidth TEXT NOT NULL,
+  location TEXT NOT NULL,
+  price INTEGER NOT NULL,
+  stock INTEGER NOT NULL DEFAULT 0,
+  view_count INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'active',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE operating_systems (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL UNIQUE,
+  version TEXT NOT NULL,
+  recommended TEXT NOT NULL,
+  status_text TEXT NOT NULL,
+  is_available INTEGER DEFAULT 1,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE orders (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  product_id INTEGER NOT NULL,
+  invoice_code TEXT NOT NULL UNIQUE,
+  price INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending',
+  operating_system TEXT NOT NULL,
+  server_location TEXT NOT NULL,
+  billing_duration TEXT NOT NULL,
+  vps_ip TEXT,
+  vps_username TEXT,
+  vps_password TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
+CREATE TABLE admin_logs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  admin_id INTEGER NOT NULL,
+  action TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (admin_id) REFERENCES users(id)
+);

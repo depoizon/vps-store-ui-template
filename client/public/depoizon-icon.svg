@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Depoizon icon">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1478ee"/>
+      <stop offset="1" stop-color="#45b8ff"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#dff4ff" stop-opacity=".88"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bg)"/>
+  <path d="M18 15h17.5C46 15 54 22.5 54 32S46 49 35.5 49H18V15Zm10 9v16h7.1C40.6 40 44 36.9 44 32s-3.4-8-8.9-8H28Z" fill="url(#shine)"/>
+  <path d="M16 48h32" stroke="#bfeaff" stroke-width="3" stroke-linecap="round" opacity=".82"/>
+  <path d="M14 13l7 7M50 44l-7 7" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".42"/>
+</svg>
